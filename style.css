@@ -53,7 +53,7 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;text-wrap
 .cat.r .onglet{background:var(--rose-tab)}.cat.r .corps{background:var(--rose)}
 .cat:hover strong{color:var(--framboise)}
 
-.dossier{flex:1 1 470px;max-width:560px;position:relative;aspect-ratio:540/500;margin-inline:auto;perspective:1400px}
+.dossier{flex:0 1 400px;max-width:400px;container-type:inline-size;position:relative;aspect-ratio:540/500;margin-inline:auto;perspective:1400px}
 .d-dos{position:absolute;left:2%;right:2%;top:24%;bottom:0;background:#EBCB93;border-radius:8px}
 .d-dos::before{content:"";position:absolute;left:5%;top:-7%;width:34%;height:8%;background:#EBCB93;border-radius:10px 10px 0 0}
 .d-papier{position:absolute;left:8%;right:8%;top:14%;height:40%;transform:rotate(-2.5deg);background:#FBF7F0 repeating-linear-gradient(0deg,transparent 0 13px,rgba(194,90,115,.28) 13px 14px),repeating-linear-gradient(90deg,transparent 0 13px,rgba(194,90,115,.28) 13px 14px);box-shadow:0 4px 10px rgba(43,28,21,.12);animation:sortir 1.6s .2s cubic-bezier(.2,.7,.2,1) both}
@@ -61,9 +61,9 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;text-wrap
 .dossier .pos>div{animation:bob 5s ease-in-out infinite}
 .dossier .phone{box-shadow:0 10px 22px rgba(43,28,21,.25)}
 .d-face{position:absolute;left:0;right:0;top:34%;bottom:0;z-index:3;background:#F5DFB3;border-radius:8px;box-shadow:0 22px 40px rgba(62,36,24,.22),inset 0 6px 0 rgba(255,255,255,.35);padding:6% 36% 6% 7%;display:flex;flex-direction:column;justify-content:center;transform-origin:50% 100%;animation:fermer 1.4s .5s cubic-bezier(.3,1.35,.4,1) both}
-.d-script{font-family:'Pinyon Script',cursive;font-size:clamp(30px,4.6vw,54px);line-height:.8;color:var(--framboise);margin-left:4%}
-.d-titre{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(36px,5vw,66px);line-height:.95;letter-spacing:-.02em;color:var(--encre)}
-.d-texte{margin-top:10px;font-family:'Courier Prime',monospace;font-size:clamp(12px,1.25vw,14px);line-height:1.45;color:var(--encre);transform:rotate(-1.5deg)}
+.d-script{font-family:'Pinyon Script',cursive;font-size:10cqw;line-height:.8;color:var(--framboise);margin-left:4%}
+.d-titre{font-family:'Fraunces',serif;font-weight:600;font-size:12.5cqw;line-height:.95;letter-spacing:-.02em;color:var(--encre)}
+.d-texte{margin-top:10px;font-family:'Courier Prime',monospace;font-size:max(11px,2.9cqw);line-height:1.45;color:var(--encre);transform:rotate(-1.5deg)}
 .d-photo{position:absolute;right:4%;top:39%;width:31%;margin:0;z-index:4;background:#fff repeating-linear-gradient(transparent 0 11px,#D8E2EE 11px 12px);padding:9% 7% 14%;transform:rotate(5deg);box-shadow:0 10px 24px rgba(43,28,21,.2);animation:poser .6s 1.6s ease-out both}
 .d-photo img{width:100%;height:auto;aspect-ratio:1/1.15;object-fit:cover}
 .trombone{position:absolute;top:-12%;right:14%;width:18%;height:auto}
@@ -71,9 +71,6 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;text-wrap
 @keyframes sortir{from{transform:translateY(-14%)}to{transform:none}}
 @keyframes poser{from{opacity:0;transform:rotate(14deg) scale(.85)}to{opacity:1;transform:rotate(5deg)}}
 .scotch{position:absolute;top:-14px;left:50%;width:96px;margin-left:-48px;height:28px;background:rgba(242,207,214,.92);transform:rotate(-4deg)}
-.fleur{position:absolute;left:-6%;bottom:-13%;width:19%;aspect-ratio:1;z-index:5;display:grid;place-items:center;animation:poser .6s 1.8s ease-out both}
-.fleur svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite}
-.fleur span{position:relative;font-family:'Courier Prime',monospace;font-weight:700;font-size:clamp(10px,1.2vw,13px);line-height:1.2;text-align:center;color:var(--bordeaux)}
 
 /* ---------- téléphones (hero + fil) ---------- */
 .phone{display:block;width:100%;padding:7px;background:var(--encre);border:0;border-radius:26px;box-shadow:0 18px 36px rgba(43,28,21,.25);cursor:pointer;font:inherit}
@@ -174,7 +171,7 @@ dialog::backdrop{background:rgba(43,28,21,.82)}
 .fermer{position:absolute;top:-56px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:var(--papier);color:var(--bordeaux);font-size:26px;line-height:1;cursor:pointer}
 
 /* ---------- écrans étroits ---------- */
-@media (max-width:900px){.hero{gap:48px}.dossier{flex-basis:100%;max-width:500px}}
+@media (max-width:900px){.hero{gap:48px}.dossier{flex-basis:100%;max-width:400px}}
 @media (max-width:600px){
 .wrap{padding-inline:18px}
 .cats{grid-template-columns:minmax(0,1fr)}
