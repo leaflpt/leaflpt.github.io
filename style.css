@@ -74,7 +74,7 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;text-wrap
 .d-script{font-family:'Pinyon Script',cursive;font-size:10cqw;line-height:.8;color:var(--framboise);margin-left:4%}
 .d-titre{font-family:'Fraunces',serif;font-weight:600;font-size:12.5cqw;line-height:.95;letter-spacing:-.02em;color:var(--encre)}
 .d-texte{margin-top:10px;font-family:'Courier Prime',monospace;font-size:max(11px,2.9cqw);line-height:1.45;color:var(--encre);transform:rotate(-1.5deg)}
-.d-photo{position:absolute;right:8%;top:44%;width:18%;margin:0;z-index:4;background:#fff;padding:4% 4% 9%;transform:rotate(5deg);box-shadow:0 6px 16px rgba(43,28,21,.22);animation:poser .6s 1.6s ease-out both}
+.d-photo{position:absolute;right:6%;top:42%;width:25%;margin:0;z-index:4;background:#fff;padding:2.5% 2.5% 6%;transform:rotate(5deg);box-shadow:0 6px 16px rgba(43,28,21,.22);animation:poser .6s 1.6s ease-out both}
 .d-photo img{width:100%;height:auto;aspect-ratio:1/1.15;object-fit:cover;filter:grayscale(1)}
 .trombone{position:absolute;top:-18%;right:12%;width:20%;height:auto}
 @keyframes fermer{from{transform:rotateX(-78deg)}to{transform:none}}
