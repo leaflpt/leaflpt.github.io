@@ -72,9 +72,8 @@ cartes = "\n".join(
     + '</article>'
     for cat, lab, t, txt, vid in PROJETS)
 
-rot = [-1.2, 0.8, -0.5, 1.1]
 cartes_retours = "\n".join(
-    f'<figure class="avis" lang="{l}" style="transform:rotate({rot[i % len(rot)]}deg)"><span class="scotch" aria-hidden="true"></span>'
+    f'<figure class="avis" lang="{l}"><span class="scotch" aria-hidden="true"></span>'
     f'<blockquote><p>{e(txt)}</p></blockquote><figcaption><cite>{e(n)}</cite><span>{e(r)}</span></figcaption></figure>'
     for i, (l, txt, n, r, p) in enumerate(RETOURS))
 

@@ -6,7 +6,7 @@
   $$('.ecran img').forEach(img => { if (img.complete && img.naturalWidth === 0) img.remove(); });
 
   // Bandes en boucle (vidéos, retours) : on double la série pour une boucle sans coupure
-  $$('.fil-groupe, .retours-groupe').forEach(groupe => {
+  $$('.fil-groupe').forEach(groupe => {
     const copie = groupe.cloneNode(true);
     copie.setAttribute('aria-hidden', 'true');
     $$('button, a', copie).forEach(el => el.setAttribute('tabindex', '-1'));
@@ -56,24 +56,4 @@
   };
   boutons.forEach(b => b.addEventListener('click', () => filtrer(b.dataset.f)));
   $$('[data-filtre]').forEach(a => a.addEventListener('click', () => filtrer(a.dataset.filtre)));
-
-  // Retours : avancent d'une fiche toutes les 6 secondes, en boucle
-  const piste = $('.retours-piste');
-  const nAvis = $$('.retours-groupe:first-child .avis').length;
-  if (piste && nAvis && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let k = 0;
-    const pas = () => { const a = $('.avis', piste); return a.offsetWidth + 36; };
-    setInterval(() => {
-      k++;
-      piste.style.transition = '';
-      piste.style.transform = 'translateX(' + (-k * pas()) + 'px)';
-    }, 6000);
-    piste.addEventListener('transitionend', () => {
-      if (k >= nAvis) {
-        k = 0;
-        piste.style.transition = 'none';
-        piste.style.transform = 'translateX(0)';
-      }
-    });
-  }
 }

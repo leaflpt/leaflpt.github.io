@@ -134,15 +134,17 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;text-wrap
 .retours{background:var(--rose)}
 .retours .wrap{padding-block:112px 32px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .retours .label,.retours .h2{color:var(--bordeaux)}
-.retours-vue{overflow:hidden;padding:8px 0 120px;padding-left:max(32px,calc((100% - 1240px) / 2 + max(32px,4vw)))}
-.retours-piste{display:flex;width:max-content;transition:transform .9s cubic-bezier(.4,.1,.2,1)}
-.retours-groupe{display:flex;gap:36px;padding-right:36px;align-items:stretch}
-.avis{position:relative;flex:0 0 430px;margin:20px 0 0;background:var(--papier);padding:40px 32px 28px;border-radius:4px;box-shadow:0 12px 30px rgba(91,20,36,.12);display:flex;flex-direction:column;gap:20px;text-align:left}
+.retours .avis-vrac{display:grid;flex-direction:row;text-align:left;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;padding-top:16px;padding-bottom:136px;align-items:start}
+.avis{position:relative;margin:20px 0 0;transition:transform .35s cubic-bezier(.3,1.4,.5,1),box-shadow .35s ease;background:var(--papier);padding:40px 32px 28px;border-radius:4px;box-shadow:0 12px 30px rgba(91,20,36,.12);display:flex;flex-direction:column;gap:20px;text-align:left}
 .avis .scotch{width:88px;margin-left:-44px;height:24px;top:-12px}
 .avis blockquote{margin:0}
 .avis p{margin:0;font-family:'Fraunces',serif;font-style:italic;font-size:19px;line-height:1.5}
 .avis figcaption{margin-top:auto;display:flex;flex-direction:column;border-top:1px dashed var(--rose2);padding-top:14px}
 .avis cite{font-style:normal;font-family:'Fraunces',serif;font-size:21px;font-weight:500;color:var(--bordeaux)}
+.avis:nth-child(1){transform:rotate(-2.5deg) translateY(6px)}
+.avis:nth-child(2){transform:rotate(1.8deg) translateY(34px)}
+.avis:nth-child(3){transform:rotate(-1deg)}
+.avis:hover{transform:rotate(0) translateY(-6px) scale(1.02);box-shadow:0 22px 44px rgba(91,20,36,.18);z-index:2}
 .avis figcaption span{font-family:'Courier Prime',monospace;font-size:14px;color:var(--brun)}
 
 /* ---------- méthode ---------- */
@@ -190,6 +192,6 @@ dialog::backdrop{background:rgba(42,26,31,.82)}
 .retours .wrap{padding-block:80px 24px}
 .cartes{grid-template-columns:minmax(0,1fr)}
 .pendu{flex-basis:150px}.pendu.l{flex-basis:260px}
-.avis{flex-basis:320px}
+.retours .avis-vrac{gap:48px;padding-bottom:96px}
 }
-@media (prefers-reduced-motion:reduce){.fil-vue,.retours-vue{overflow-x:auto}}
+@media (prefers-reduced-motion:reduce){.fil-vue{overflow-x:auto}}
