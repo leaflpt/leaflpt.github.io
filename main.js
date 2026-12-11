@@ -55,5 +55,5 @@
     vide.hidden = n > 0;
   };
   boutons.forEach(b => b.addEventListener('click', () => filtrer(b.dataset.f)));
-  $$('.cat[data-filtre]').forEach(a => a.addEventListener('click', () => filtrer(a.dataset.filtre)));
+  $$('[data-filtre]').forEach(a => a.addEventListener('click', () => filtrer(a.dataset.filtre)));
 }
