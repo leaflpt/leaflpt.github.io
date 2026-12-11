@@ -97,8 +97,7 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;text-wrap
 .bandeau span{white-space:pre}
 
 /* ---------- vidéos sur le fil ---------- */
-.fil-titre{padding-top:96px;padding-bottom:28px}
-.fil-titre h2{margin:0;font-family:'Courier Prime',monospace;font-weight:400;font-size:15px}
+.fil-titre{padding-top:104px;padding-bottom:36px}
 .fil{position:relative;margin-bottom:96px}
 .fil::before{content:"";position:absolute;top:22px;left:0;right:0;height:4px;background:#B08A6A;border-radius:4px}
 .fil-vue{overflow:hidden;padding:4px 0 32px}
