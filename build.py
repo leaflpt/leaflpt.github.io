@@ -2,14 +2,13 @@
 # Pour ajouter une vidéo, un projet ou un retour : modifier les listes, puis lancer « python3 build.py ».
 from html import escape as e
 
-VIDEOS_HAUT = [  # les 4 téléphones autour de la photo : (id YouTube, titre court)
+VIDEOS_HAUT = [  # les 3 téléphones qui dépassent du dossier : (id YouTube, titre court)
     ("T0yLzOQ--T8", "UGC Sklum"),
     ("p0eXDOVgCAA", "Coulisses JAM"),
     ("zyg8Z_mH0J8", "Snack content"),
-    ("pH4acx7zkzI", "UGC Sklum 2"),
 ]
-# position de chaque téléphone dans la grappe : left, top (en %), rotation, z-index, décalage d'animation
-POS_HAUT = [("0%", "5%", -12, 1, -0.4), ("13%", "44%", -4, 2, -2.2), ("73%", "2%", 11, 1, -1.3), ("61%", "46%", 5, 2, -3.4)]
+# position de chaque téléphone dans le dossier : left, top (en %), rotation, z-index, décalage d'animation
+POS_HAUT = [("9%", "1%", -9, 2, -0.4), ("37%", "-3%", 2, 2, -2.2), ("65%", "2%", 10, 2, -1.3)]
 
 VIDEOS_FIL = [  # (id YouTube, catégorie, titre, format v = vertical / h = horizontal)
     ("T0yLzOQ--T8", "UGC · concept", "Sklum, déco #1", "v"),
@@ -46,7 +45,7 @@ RETOURS = [  # (langue, texte, nom, rôle, prénom pour le bouton)
      "Deborah Orzech", "Head of Community chez HomeExchange", "Deborah"),
 ]
 
-EMAIL = ""      # ex. "lea@exemple.fr" — laissé vide tant qu'il n'est pas fourni
+EMAIL = "leafonlupt@gmail.com"
 LINKEDIN = ""   # ex. "https://www.linkedin.com/in/..."
 MALT = "https://www.malt.fr/profile/leafonlupt"
 
@@ -73,11 +72,10 @@ cartes = "\n".join(
     + '</article>'
     for cat, lab, t, txt, vid in PROJETS)
 
-citations = "\n".join(
-    f'<blockquote class="citation"{"" if i == 0 else " hidden"} lang="{l}"><p>{e(txt)}</p><footer><cite>{e(n)}</cite><span>{e(r)}</span></footer></blockquote>'
-    for i, (l, txt, n, r, p) in enumerate(RETOURS))
-choix = "\n".join(
-    f'<button type="button" aria-pressed="{"true" if i == 0 else "false"}" data-i="{i}">{e(p)}</button>'
+rot = [-1.2, 0.8, -0.5, 1.1]
+cartes_retours = "\n".join(
+    f'<figure class="avis" lang="{l}" style="transform:rotate({rot[i % len(rot)]}deg)"><span class="scotch" aria-hidden="true"></span>'
+    f'<blockquote><p>{e(txt)}</p></blockquote><figcaption><cite>{e(n)}</cite><span>{e(r)}</span></figcaption></figure>'
     for i, (l, txt, n, r, p) in enumerate(RETOURS))
 
 mail = (f'<a class="btn mail" href="mailto:{e(EMAIL)}">{e(EMAIL)}</a>' if EMAIL
@@ -86,7 +84,7 @@ linkedin = f'<a class="btn" href="{e(LINKEDIN)}">LinkedIn</a>' if LINKEDIN else 
 
 tpl = open("template.html", encoding="utf-8").read()
 out = (tpl.replace("{{HAUT}}", haut).replace("{{FIL}}", fil).replace("{{CARTES}}", cartes)
-       .replace("{{CITATIONS}}", citations).replace("{{CHOIX}}", choix)
+       .replace("{{RETOURS}}", cartes_retours)
        .replace("{{MAIL}}", mail).replace("{{LINKEDIN}}", linkedin).replace("{{MALT}}", e(MALT)))
 open("index.html", "w", encoding="utf-8").write(out)
 print("index.html généré")

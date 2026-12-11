@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Léa Fonlupt, freelance</title>
-<meta name="claude:search" content="Site portfolio d'une Social Media et Content Manager freelance basée à Paris. On y découvre ses offres (social media, content marketing, montage vidéo, UGC), ses vidéos dans des téléphones animés, ses projets filtrables et des retours clients. Style carnet créatif : crème, rose poudré et bordeaux, polaroid et fiches à onglet.">
+<meta name="claude:search" content="Site portfolio d'une Social Media et Content Manager freelance basée à Paris. On y découvre ses offres (social media, content marketing, montage vidéo, UGC), ses vidéos dans des téléphones animés, ses projets filtrables et des retours clients. Style carnet créatif : crème, rose poudré et marron, dossier portfolio cartonné qui se referme, fiches à onglet, avis qui défilent.">
 <meta name="description" content="Léa Fonlupt, Social Media & Content Manager freelance à Paris : social media, content marketing, montage vidéo et UGC, pour les marques B2B et B2C.">
 <meta property="og:title" content="Léa Fonlupt · Social Media & Content Manager freelance">
 <meta property="og:description" content="Des contenus qui donnent envie de s'arrêter, de cliquer et de revenir.">
 <meta property="og:image" content="assets/lea.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Courier+Prime:wght@400;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Courier+Prime:wght@400;700&family=Pinyon+Script&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -47,12 +47,18 @@
 </div>
 </div>
 
-<div class="grappe">
+<div class="dossier" role="group" aria-label="Portfolio de Léa Fonlupt">
+<div class="d-dos" aria-hidden="true"></div>
+<div class="d-papier" aria-hidden="true"></div>
 {{HAUT}}
-<figure class="polaroid" style="left:25%;top:19%;width:50%;z-index:3;transform:rotate(-3deg);margin:0">
-<span class="scotch" aria-hidden="true"></span>
+<div class="d-face">
+<span class="d-script">mon</span>
+<span class="d-titre">Portfolio</span>
+<span class="d-texte">Social media, content marketing, montage vidéo et UGC, pour les marques B2B et B2C.</span>
+</div>
+<figure class="d-photo">
+<svg class="trombone" aria-hidden="true" viewBox="0 0 34 78" fill="none" stroke="#8A8A8A" stroke-width="3" stroke-linecap="round"><path d="M10 54V16a7 7 0 0 1 14 0v46a11 11 0 0 1-22 0V22"/></svg>
 <img src="assets/lea.jpg" alt="Portrait de Léa Fonlupt, souriante" width="800" height="880">
-<figcaption>Léa · Paris 19e</figcaption>
 </figure>
 <div class="fleur" aria-hidden="true">
 <svg viewBox="0 0 100 100"><g fill="#E3A5B0"><ellipse cx="50" cy="22" rx="11" ry="22"/><ellipse cx="50" cy="22" rx="11" ry="22" transform="rotate(45 50 50)"/><ellipse cx="50" cy="22" rx="11" ry="22" transform="rotate(90 50 50)"/><ellipse cx="50" cy="22" rx="11" ry="22" transform="rotate(135 50 50)"/><ellipse cx="50" cy="22" rx="11" ry="22" transform="rotate(180 50 50)"/><ellipse cx="50" cy="22" rx="11" ry="22" transform="rotate(225 50 50)"/><ellipse cx="50" cy="22" rx="11" ry="22" transform="rotate(270 50 50)"/><ellipse cx="50" cy="22" rx="11" ry="22" transform="rotate(315 50 50)"/></g></svg>
@@ -62,13 +68,12 @@
 </section>
 
 <div class="bandeau" aria-hidden="true">
-<div><span>Social media ✺ Content marketing ✺ Montage vidéo ✺ UGC ✺ Emailing &amp; nurturing ✺ LinkedIn &amp; advocacy ✺ Webinars ✺</span><span>Social media ✺ Content marketing ✺ Montage vidéo ✺ UGC ✺ Emailing &amp; nurturing ✺ LinkedIn &amp; advocacy ✺ Webinars ✺</span></div>
+<div><span>Social media ✺ Content marketing ✺ Montage vidéo ✺ UGC ✺ Emailing &amp; nurturing ✺ LinkedIn &amp; advocacy ✺ Webinars ✺&nbsp;</span><span>Social media ✺ Content marketing ✺ Montage vidéo ✺ UGC ✺ Emailing &amp; nurturing ✺ LinkedIn &amp; advocacy ✺ Webinars ✺&nbsp;</span></div>
 </div>
 
 <section id="fil" aria-labelledby="fil-h">
 <div class="wrap fil-titre">
-<div class="label">Projets vidéo</div>
-<h2 id="fil-h" class="h2">Sur le fil</h2>
+<h2 id="fil-h" class="label">Projets vidéo</h2>
 </div>
 <div class="fil">
 <div class="fil-vue">
@@ -107,19 +112,19 @@
 <div class="cartes">
 {{CARTES}}
 </div>
-<p class="vide" hidden>Les projets UGC détaillés arrivent bientôt. En attendant, mes concepts UGC sont <a href="#fil">sur le fil</a>.</p>
+<p class="vide" hidden>Les projets UGC détaillés arrivent bientôt. En attendant, mes concepts UGC sont <a href="#fil">dans les vidéos</a>.</p>
 </section>
 
 <section class="retours" aria-labelledby="retours-h">
 <div class="wrap">
 <div class="label">Ils en parlent</div>
 <h2 id="retours-h" class="h2">Les retours</h2>
-<span class="guillemet" aria-hidden="true">“</span>
-<div class="citations" aria-live="polite">
-{{CITATIONS}}
 </div>
-<div class="choix" role="group" aria-label="Choisir un retour">
-{{CHOIX}}
+<div class="retours-vue">
+<div class="retours-piste">
+<div class="retours-groupe">
+{{RETOURS}}
+</div>
 </div>
 </div>
 </section>
@@ -130,7 +135,6 @@
 <div class="label">Ma façon de travailler</div>
 <h2 id="methode-h" class="h2">Comment on travaille ensemble</h2>
 </div>
-<p>Avant le freelance, 3 ans et demi chez PlayPlay, SaaS de création vidéo : stratégie social media, contenus, events, et visage de la marque sur LinkedIn.</p>
 </div>
 <ol class="etapes">
 <li class="tile"><b>01</b><strong>On se rencontre</strong><span>Un premier échange pour comprendre votre marque, vos objectifs et vos contraintes.</span></li>
@@ -145,7 +149,6 @@
 <div class="wrap">
 <h2>Un projet, mais pas encore sûr·e par quel bout le prendre ?</h2>
 <p>Écrivez-moi, on en parle.</p>
-<p class="infos">Paris ou à distance · B2B &amp; B2C · Français &amp; anglais (capacité professionnelle complète) · Outils : CapCut, PlayPlay, Figma, HubSpot</p>
 <div class="liens">
 {{MAIL}}
 {{LINKEDIN}}

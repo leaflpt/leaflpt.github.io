@@ -1,10 +1,10 @@
 /* VOICE    occasion : site vitrine d'une freelance, chaleureux et créatif
-   IDEA     un carnet de créatrice : polaroid scotché, fiches cartonnées à onglet, vidéos pendues à un fil
-   PICTURE  la photo en polaroid au centre, des téléphones qui flottent autour avec ses vidéos
-   COLOUR   crème, rose poudré, bordeaux en accent, kraft clair pour les onglets
-   TYPE     Fraunces (titres) + DM Sans (texte) + Courier Prime (petites étiquettes)
-   LAYOUT   texte et catégories à gauche, grappe photo + téléphones à droite ; tout s'empile sous 900px */
-:root{color-scheme:light;--creme:#F6F0E6;--papier:#FBF7F0;--rose:#F2CFD6;--rose2:#E3A5B0;--rose-tab:#EBB7C2;--framboise:#C25A73;--bordeaux:#5B1424;--encre:#2A1A1F;--brun:#7A4A55;--kraft:#F6E7C9;--kraft-tab:#EFD7A8;--trait:#EAD9CC}
+   IDEA     un carnet de créatrice : dossier portfolio cartonné, fiches à onglet, vidéos pendues à un fil
+   PICTURE  un dossier « Portfolio » qui se referme à l'arrivée, ses vidéos qui dépassent, sa photo agrafée
+   COLOUR   crème, rose poudré, marron foncé en accent, kraft clair pour les onglets
+   TYPE     Fraunces (titres) + DM Sans (texte) + Courier Prime (étiquettes) + Pinyon Script (une touche manuscrite)
+   LAYOUT   texte et catégories à gauche, dossier à droite ; tout s'empile sous 900px */
+:root{color-scheme:light;--creme:#F6F0E6;--papier:#FBF7F0;--rose:#F2CFD6;--rose2:#E3A5B0;--rose-tab:#EBB7C2;--framboise:#C25A73;--bordeaux:#3E2418;--encre:#2B1C15;--brun:#7A5646;--kraft:#F6E7C9;--kraft-tab:#EFD7A8;--trait:#EAD9CC}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{margin:0;background:var(--creme);color:var(--encre);font:17px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:clip}
@@ -18,7 +18,7 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;text-wrap
 .btn-plein{background:var(--bordeaux);color:var(--papier)}.btn-plein:hover{background:var(--framboise);border-color:var(--framboise);color:#fff}
 :focus-visible{outline:3px solid var(--framboise);outline-offset:3px}
 .tile{transition:transform .25s ease,box-shadow .25s ease}
-.tile:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 16px 32px rgba(91,20,36,.16)}
+.tile:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 16px 32px rgba(62,36,24,.16)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
 @keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
 @keyframes defile{to{transform:translateX(-50%)}}
@@ -27,14 +27,14 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;text-wrap
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* ---------- navigation ---------- */
-.nav{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;padding-block:26px}
+.nav{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;padding-block:26px 6px}
 .logo{font-family:'Fraunces',serif;font-size:26px;font-weight:500;text-decoration:none}
 .nav ul{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;list-style:none;margin:0;padding:0;font-family:'Courier Prime',monospace;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
 .nav ul a{text-decoration:none}
 .nav .btn{min-height:44px;padding:10px 20px;background:var(--bordeaux);color:var(--papier)}
 
 /* ---------- haut de page ---------- */
-.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-block:24px 88px}
+.hero{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-block:0 88px}
 .hero-txt{flex:999 1 500px;display:flex;flex-direction:column;gap:24px;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 .hero h1{font-size:clamp(44px,5.4vw,64px);line-height:1.02;letter-spacing:-.02em;color:var(--framboise)}
 .hero h1 em{color:var(--bordeaux)}
@@ -53,38 +53,49 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;text-wrap
 .cat.r .onglet{background:var(--rose-tab)}.cat.r .corps{background:var(--rose)}
 .cat:hover strong{color:var(--framboise)}
 
-.grappe{flex:1 1 380px;max-width:540px;position:relative;aspect-ratio:540/570;margin-inline:auto}
-.grappe .pos{position:absolute;width:27%}
-.grappe .pos>div{animation:bob 5s ease-in-out infinite}
-.polaroid{background:#fff;padding:4.4% 4.4% 17%;box-shadow:0 22px 44px rgba(91,20,36,.22);position:absolute}
-.polaroid img{width:100%;height:auto;aspect-ratio:1/1.1;object-fit:cover}
-.polaroid figcaption{position:absolute;left:4.4%;bottom:4.5%;font-family:'Courier Prime',monospace;font-size:clamp(12px,1.4vw,15px)}
+.dossier{flex:1 1 470px;max-width:560px;position:relative;aspect-ratio:540/500;margin-inline:auto;perspective:1400px}
+.d-dos{position:absolute;left:2%;right:2%;top:24%;bottom:0;background:#EBCB93;border-radius:8px}
+.d-dos::before{content:"";position:absolute;left:5%;top:-7%;width:34%;height:8%;background:#EBCB93;border-radius:10px 10px 0 0}
+.d-papier{position:absolute;left:8%;right:8%;top:14%;height:40%;transform:rotate(-2.5deg);background:#FBF7F0 repeating-linear-gradient(0deg,transparent 0 13px,rgba(194,90,115,.28) 13px 14px),repeating-linear-gradient(90deg,transparent 0 13px,rgba(194,90,115,.28) 13px 14px);box-shadow:0 4px 10px rgba(43,28,21,.12);animation:sortir 1.6s .2s cubic-bezier(.2,.7,.2,1) both}
+.dossier .pos{position:absolute;width:26%;animation:sortir 1.6s .3s cubic-bezier(.2,.7,.2,1) both}
+.dossier .pos>div{animation:bob 5s ease-in-out infinite}
+.dossier .phone{box-shadow:0 10px 22px rgba(43,28,21,.25)}
+.d-face{position:absolute;left:0;right:0;top:34%;bottom:0;z-index:3;background:#F5DFB3;border-radius:8px;box-shadow:0 22px 40px rgba(62,36,24,.22),inset 0 6px 0 rgba(255,255,255,.35);padding:6% 36% 6% 7%;display:flex;flex-direction:column;justify-content:center;transform-origin:50% 100%;animation:fermer 1.4s .5s cubic-bezier(.3,1.35,.4,1) both}
+.d-script{font-family:'Pinyon Script',cursive;font-size:clamp(30px,4.6vw,54px);line-height:.8;color:var(--framboise);margin-left:4%}
+.d-titre{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(36px,5vw,66px);line-height:.95;letter-spacing:-.02em;color:var(--encre)}
+.d-texte{margin-top:10px;font-family:'Courier Prime',monospace;font-size:clamp(12px,1.25vw,14px);line-height:1.45;color:var(--encre);transform:rotate(-1.5deg)}
+.d-photo{position:absolute;right:4%;top:39%;width:31%;margin:0;z-index:4;background:#fff repeating-linear-gradient(transparent 0 11px,#D8E2EE 11px 12px);padding:9% 7% 14%;transform:rotate(5deg);box-shadow:0 10px 24px rgba(43,28,21,.2);animation:poser .6s 1.6s ease-out both}
+.d-photo img{width:100%;height:auto;aspect-ratio:1/1.15;object-fit:cover}
+.trombone{position:absolute;top:-12%;right:14%;width:18%;height:auto}
+@keyframes fermer{from{transform:rotateX(-78deg)}to{transform:none}}
+@keyframes sortir{from{transform:translateY(-14%)}to{transform:none}}
+@keyframes poser{from{opacity:0;transform:rotate(14deg) scale(.85)}to{opacity:1;transform:rotate(5deg)}}
 .scotch{position:absolute;top:-14px;left:50%;width:96px;margin-left:-48px;height:28px;background:rgba(242,207,214,.92);transform:rotate(-4deg)}
-.fleur{position:absolute;left:70%;top:12%;width:20%;aspect-ratio:1;z-index:4;display:grid;place-items:center}
+.fleur{position:absolute;left:-6%;bottom:-13%;width:19%;aspect-ratio:1;z-index:5;display:grid;place-items:center;animation:poser .6s 1.8s ease-out both}
 .fleur svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 16s linear infinite}
 .fleur span{position:relative;font-family:'Courier Prime',monospace;font-weight:700;font-size:clamp(10px,1.2vw,13px);line-height:1.2;text-align:center;color:var(--bordeaux)}
 
 /* ---------- téléphones (hero + fil) ---------- */
-.phone{display:block;width:100%;padding:7px;background:var(--encre);border:0;border-radius:26px;box-shadow:0 18px 36px rgba(42,26,31,.25);cursor:pointer;font:inherit}
+.phone{display:block;width:100%;padding:7px;background:var(--encre);border:0;border-radius:26px;box-shadow:0 18px 36px rgba(43,28,21,.25);cursor:pointer;font:inherit}
 .ecran{position:relative;display:grid;place-items:center;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:var(--rose);color:var(--bordeaux);font-family:'Courier Prime',monospace;font-size:13px;padding:8px;text-align:center}
 .phone.h .ecran{aspect-ratio:16/9}
 .ecran img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.play{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(251,247,240,.92);box-shadow:0 6px 16px rgba(42,26,31,.25);transition:transform .2s}
+.play{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(251,247,240,.92);box-shadow:0 6px 16px rgba(43,28,21,.25);transition:transform .2s}
 .play::after{content:"";position:absolute;left:18px;top:14px;border-left:14px solid var(--bordeaux);border-top:9px solid transparent;border-bottom:9px solid transparent}
 .phone:hover .play{transform:scale(1.12)}
 
 /* ---------- bandeau ---------- */
 .bandeau{background:var(--bordeaux);color:var(--rose);padding:20px 0;overflow:hidden}
 .bandeau div{display:flex;width:max-content;animation:defile 30s linear infinite;font-family:'Fraunces',serif;font-style:italic;font-size:clamp(24px,3vw,32px);white-space:nowrap}
-.bandeau span{padding-right:48px}
+.bandeau span{white-space:pre}
 
 /* ---------- vidéos sur le fil ---------- */
-.fil-titre{padding-top:104px;padding-bottom:40px;display:flex;flex-direction:column;gap:12px}
+.fil-titre{padding-top:96px;padding-bottom:28px}
+.fil-titre h2{margin:0;font-family:'Courier Prime',monospace;font-weight:400;font-size:15px}
 .fil{position:relative;margin-bottom:96px}
-.fil::before{content:"";position:absolute;top:22px;left:0;right:0;height:4px;background:#B08A6A;border-radius:4px}
+.fil::before{content:"";position:absolute;top:22px;left:0;right:0;height:4px;background:#A98366;border-radius:4px}
 .fil-vue{overflow:hidden;padding:4px 0 32px}
 .fil-piste{display:flex;width:max-content;animation:defile 70s linear infinite}
-.fil-piste:hover,.fil-piste:focus-within{animation-play-state:paused}
 .fil-groupe{display:flex;gap:40px;padding-right:40px;align-items:flex-start}
 .pendu{flex:0 0 180px;display:flex;flex-direction:column;align-items:center;gap:12px;transform-origin:50% 0;animation:sway 4.5s ease-in-out infinite}
 .pendu.l{flex-basis:320px}
@@ -105,7 +116,7 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;text-wrap
 .filtres button{min-height:44px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--bordeaux);background:transparent;color:var(--bordeaux);font:500 15px 'DM Sans',sans-serif;cursor:pointer}
 .filtres button[aria-pressed=true]{background:var(--bordeaux);color:var(--papier)}
 .cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
-.carte{background:var(--papier);padding:30px;border-radius:4px;box-shadow:0 10px 28px rgba(91,20,36,.10);display:flex;flex-direction:column;gap:12px}
+.carte{background:var(--papier);padding:30px;border-radius:4px;box-shadow:0 10px 28px rgba(62,36,24,.10);display:flex;flex-direction:column;gap:12px}
 .carte[hidden]{display:none}
 .carte small{font-family:'Courier Prime',monospace;font-size:14px;text-transform:uppercase;color:var(--brun)}
 .carte h3{font-size:25px;font-weight:500;line-height:1.2;color:var(--bordeaux)}
@@ -115,20 +126,18 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;text-wrap
 
 /* ---------- retours ---------- */
 .retours{background:var(--rose)}
-.retours .wrap{max-width:920px;padding-block:120px;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center}
+.retours .wrap{padding-block:112px 32px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .retours .label,.retours .h2{color:var(--bordeaux)}
-.guillemet{font-family:'Fraunces',serif;font-size:120px;line-height:.5;height:50px;margin-top:24px;color:var(--framboise)}
-.citations{min-height:380px;display:grid;align-items:center}
-.citation{grid-area:1/1;margin:0;display:flex;flex-direction:column;gap:28px;align-items:center}
-.citation[hidden]{display:none}
-.citation:not([hidden]){animation:rise .7s ease both}
-.citation p{margin:0;font-family:'Fraunces',serif;font-style:italic;font-size:clamp(21px,2.4vw,27px);line-height:1.45}
-.citation footer{display:flex;flex-direction:column;gap:2px}
-.citation cite{font-style:normal;font-family:'Fraunces',serif;font-size:22px;font-weight:500;color:var(--bordeaux)}
-.citation footer span{font-family:'Courier Prime',monospace;font-size:14px;color:var(--bordeaux)}
-.choix{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.choix button{min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid var(--bordeaux);background:transparent;color:var(--bordeaux);font:600 15px 'DM Sans',sans-serif;cursor:pointer}
-.choix button[aria-pressed=true]{background:var(--bordeaux);color:var(--papier)}
+.retours-vue{overflow:hidden;padding:8px 0 120px}
+.retours-piste{display:flex;width:max-content;animation:defile 80s linear infinite}
+.retours-groupe{display:flex;gap:36px;padding-right:36px;align-items:stretch}
+.avis{position:relative;flex:0 0 430px;margin:20px 0 0;background:var(--papier);padding:40px 32px 28px;border-radius:4px;box-shadow:0 12px 30px rgba(62,36,24,.12);display:flex;flex-direction:column;gap:20px;text-align:left}
+.avis .scotch{width:88px;margin-left:-44px;height:24px;top:-12px}
+.avis blockquote{margin:0}
+.avis p{margin:0;font-family:'Fraunces',serif;font-style:italic;font-size:19px;line-height:1.5}
+.avis figcaption{margin-top:auto;display:flex;flex-direction:column;border-top:1px dashed var(--rose2);padding-top:14px}
+.avis cite{font-style:normal;font-family:'Fraunces',serif;font-size:21px;font-weight:500;color:var(--bordeaux)}
+.avis figcaption span{font-family:'Courier Prime',monospace;font-size:14px;color:var(--brun)}
 
 /* ---------- méthode ---------- */
 .methode{padding-block:128px 120px;display:flex;flex-direction:column;gap:56px}
@@ -147,7 +156,6 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;text-wrap
 .contact .wrap{padding-block:112px 48px;display:flex;flex-direction:column;gap:28px;align-items:flex-start}
 .contact h2{max-width:900px;font-size:clamp(40px,5.4vw,64px);line-height:1.05;color:var(--rose)}
 .contact p{margin:0;font-size:19px}
-.contact .infos{font-family:'Courier Prime',monospace;font-size:15px;line-height:1.7;color:var(--rose)}
 .liens{display:flex;flex-wrap:wrap;gap:14px}
 .liens .btn{border-color:var(--rose);color:var(--rose)}
 .liens .btn:hover{background:var(--rose);color:var(--bordeaux)}
@@ -156,7 +164,7 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;text-wrap
 
 /* ---------- lecteur vidéo ---------- */
 dialog{border:0;padding:0;background:transparent;max-width:min(92vw,960px);width:auto}
-dialog::backdrop{background:rgba(42,26,31,.82)}
+dialog::backdrop{background:rgba(43,28,21,.82)}
 .lecteur{position:relative;display:flex;flex-direction:column;gap:12px;align-items:center}
 .cadre{background:#000;border-radius:18px;overflow:hidden;width:min(92vw,960px);aspect-ratio:16/9}
 .cadre.v{width:min(88vw,calc(80vh * 9 / 16),420px);aspect-ratio:9/16}
@@ -166,16 +174,16 @@ dialog::backdrop{background:rgba(42,26,31,.82)}
 .fermer{position:absolute;top:-56px;right:0;width:44px;height:44px;border-radius:50%;border:0;background:var(--papier);color:var(--bordeaux);font-size:26px;line-height:1;cursor:pointer}
 
 /* ---------- écrans étroits ---------- */
-@media (max-width:900px){.hero{gap:40px}.grappe{flex-basis:100%;max-width:480px}}
+@media (max-width:900px){.hero{gap:48px}.dossier{flex-basis:100%;max-width:500px}}
 @media (max-width:600px){
 .wrap{padding-inline:18px}
 .cats{grid-template-columns:minmax(0,1fr)}
 .cat strong{font-size:22px}
 .fil-titre{padding-top:72px}
 .projets,.methode{padding-block:80px}
-.retours .wrap{padding-block:80px}
+.retours .wrap{padding-block:80px 24px}
 .cartes{grid-template-columns:minmax(0,1fr)}
 .pendu{flex-basis:150px}.pendu.l{flex-basis:260px}
-.citations{min-height:520px}
+.avis{flex-basis:320px}
 }
-@media (prefers-reduced-motion:reduce){.fil-vue{overflow-x:auto}}
+@media (prefers-reduced-motion:reduce){.fil-vue,.retours-vue{overflow-x:auto}}

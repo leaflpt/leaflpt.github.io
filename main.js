@@ -5,14 +5,13 @@
   // Miniatures YouTube introuvables : on garde l'écran avec le titre
   $$('.ecran img').forEach(img => { if (img.complete && img.naturalWidth === 0) img.remove(); });
 
-  // Fil de vidéos : on double la série pour une boucle sans coupure
-  const groupe = $('.fil-groupe');
-  if (groupe) {
+  // Bandes qui défilent (vidéos, retours) : on double la série pour une boucle sans coupure
+  $$('.fil-groupe, .retours-groupe').forEach(groupe => {
     const copie = groupe.cloneNode(true);
     copie.setAttribute('aria-hidden', 'true');
     $$('button, a', copie).forEach(el => el.setAttribute('tabindex', '-1'));
     groupe.after(copie);
-  }
+  });
 
   // Lecteur vidéo
   const dlg = $('#lecteur');
@@ -57,21 +56,4 @@
   };
   boutons.forEach(b => b.addEventListener('click', () => filtrer(b.dataset.f)));
   $$('.cat[data-filtre]').forEach(a => a.addEventListener('click', () => filtrer(a.dataset.filtre)));
-
-  // Retours : une citation à la fois, qui change toutes les 8 secondes
-  const cits = $$('.citation');
-  const choix = $$('.choix button');
-  let i = 0;
-  const montrer = k => {
-    i = (k + cits.length) % cits.length;
-    cits.forEach((c, j) => { c.hidden = j !== i; });
-    choix.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
-  };
-  const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let minuteur = calme ? null : setInterval(() => montrer(i + 1), 8000);
-  choix.forEach(b => b.addEventListener('click', () => {
-    clearInterval(minuteur);
-    minuteur = null;
-    montrer(Number(b.dataset.i));
-  }));
 }
