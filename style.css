@@ -27,11 +27,22 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;text-wrap
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* ---------- navigation ---------- */
-.haut{background:var(--rose)}
-.haut .hero h1{color:#A63E5A}
-.haut .cat.r .onglet{background:#E2A3B1}
+.haut{background:var(--bordeaux);color:var(--papier)}
+.haut a{color:var(--rose)}.haut a:hover{color:#fff}
+.haut .logo{color:var(--papier)}
+.haut .label{color:var(--rose)}
+.haut .nav .btn{background:var(--rose);color:var(--bordeaux);border-color:var(--rose)}
+.haut .nav .btn:hover{background:#fff;color:var(--bordeaux)}
+.haut .hero h1{color:var(--rose)}
+.haut .hero h1 em{color:#fff}
+.haut .badge{background:transparent;border-color:rgba(242,207,214,.45);color:var(--papier)}
+.haut .badge b{color:var(--rose)}
+.haut .badge svg{stroke:var(--rose)}
+.haut .cat,.haut .d-fiche,.haut .d-fiche:hover{color:var(--encre)}
 .haut .cat.r .corps{background:var(--papier)}
-.haut .badge{border-color:#E8B9C3}
+.haut .cat:hover strong{color:var(--framboise)}
+.haut .tile:hover{box-shadow:0 16px 32px rgba(0,0,0,.3)}
+.haut .d-face{box-shadow:0 22px 44px rgba(0,0,0,.35),inset 0 6px 0 rgba(255,255,255,.35)}
 .nav{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;padding-block:26px 6px}
 .logo{font-family:'Fraunces',serif;font-size:26px;font-weight:500;text-decoration:none}
 .nav ul{display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;list-style:none;margin:0;padding:0;font-family:'Courier Prime',monospace;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
@@ -97,7 +108,7 @@ h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:400;margin:0;text-wrap
 .phone:hover .play{transform:scale(1.12)}
 
 /* ---------- bandeau ---------- */
-.bandeau{background:var(--bordeaux);color:var(--rose);padding:20px 0;overflow:hidden}
+.bandeau{background:var(--rose);color:var(--bordeaux);padding:20px 0;overflow:hidden}
 .bandeau div{display:flex;width:max-content;animation:defile 30s linear infinite reverse;font-family:'Fraunces',serif;font-style:italic;font-size:clamp(24px,3vw,32px);white-space:nowrap}
 .bandeau span{white-space:pre}
 
